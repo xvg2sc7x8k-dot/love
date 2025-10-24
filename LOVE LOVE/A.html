@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Secret Surprise 💌</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(to right, #ff7aa2, #ffb6c1);
+      font-family: 'Cursive', sans-serif;
+    }
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    h2 {
+      color: #d6336c;
+      margin-bottom: 15px;
+    }
+    input {
+      padding: 10px;
+      border: 2px solid #d6336c;
+      border-radius: 10px;
+      width: 200px;
+      text-align: center;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 25px;
+      background-color: #d6336c;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #b91c50;
+    }
+    #message {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #d6336c;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Enter the secret code 💕</h2>
+    <input type="password" id="codeInput" placeholder="Type the code...">
+    <br>
+    <button onclick="checkCode()">Enter</button>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    function checkCode() {
+      const correctCode = "14.09.2024"; // kodi i saktë
+      const input = document.getElementById("codeInput").value;
+      const message = document.getElementById("message");
+
+      if (input === correctCode) {
+        // Nëse kodi është i saktë, shko në faqen tjetër
+        window.location.href = "index.html";
+      } else {
+        message.innerText = "❌ Wrong code! Try again";
+        message.style.display = "block";
+      }
+    }
+
+    // Enter nga tastiera
+    document.getElementById("codeInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") {
+        checkCode();
+      }
+    });
+  </script>
+</body>
+</html>

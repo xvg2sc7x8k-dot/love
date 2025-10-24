@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Surprise ❤️</title>
+
+  <style>
+
+    /* Trupi i faqes – pa centering vertikal */
+    body{
+      margin:0;
+      min-height:100vh;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      font-family: 'Cursive', sans-serif;
+      /* Qendro titullin/tekstin në mes horizontalisht */
+      text-align: center;
+    }
+
+    /* Titujt / përshkrimi */
+    h1 {
+      color:#d6336c;
+      font-size:48px;
+      margin:24px 16px 8px;
+      text-shadow:2px 2px 4px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2; /* mbi zemrat */
+    }
+    p {
+      color:#b91c50;
+      font-size:22px;
+      margin:0 16px 16px;
+      position: relative;
+      z-index: 2; /* mbi zemrat */
+    }
+
+    /* Kontejneri i fotove – kolonë nga LART poshtë */
+    .photo-container{
+        
+      display: flex;
+      flex-direction: row;    
+      justify-content: center;
+      gap: 10px;                  
+      position: relative;
+              transition: transform 0.3s ease;  /* animacion i butë */
+  cursor: pointer;      
+             
+    }
+    .photo-container img:hover {
+  transform: translateY(-10px);     /* lëviz pak lart */
+}
+
+    .photo-container img:nth-child(1) {
+  margin-top: 50px;
+  width: 200px;
+  height: 200px;
+  border-radius: 16px;
+ 
+}
+
+.photo-container img:nth-child(2) {
+  margin-top: 200px;
+  width: 200px;
+  height: 200px;
+  border-radius: 16px;
+}
+
+.photo-container img:nth-child(3) {
+  margin-top: 50px;
+  width: 200px;
+  height: 200px;
+  border-radius: 16px;
+}
+
+.photo-container img:nth-child(4) {
+  margin-top: 200px;
+  width: 200px;
+  height: 200px;
+  border-radius: 16px;
+}
+
+.photo-container img:nth-child(5) {
+  margin-top: 50px;
+  width: 200px;
+  height: 200px;
+  border-radius: 16px;
+  
+  }
+   
+.surprise-btn {
+  display: block;
+  margin: 40px auto;
+  padding: 12px 25px;
+  background: #d6336c;
+  color: #fff;
+  border: none;
+  font-size: 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform 0.3s;
+} 
+
+.surprise-btn:hover {
+  transform: scale(1.1);
+  background: #b91c50;
+}
+  footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 60px;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(5px);
+  font-size: 16px;
+  color: #b91c50;
+  background-color: #ea7a96;
+  
+}
+
+    
+    .heart {
+  position: fixed;             /* nga absolute në fixed */
+  bottom: 0;                   /* fillon nga fundi i faqes */
+  color: #ff3366;
+  font-size: 24px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: 1;
+}
+
+    .romantic-message {
+  text-align: center;
+  font-size: 22px;
+  color: #d6336c;
+  margin-top: 60px;
+  padding-bottom: 40px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: showMessage 2.5s ease forwards;
+  animation-delay: 1s;
+  font-family: 'Cursive', sans-serif;
+}
+
+@keyframes showMessage {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+    @keyframes floatUp {
+      0%   { transform: translateY(0) scale(1);   opacity: 1; }
+      100% { transform: translateY(-800px) scale(1.8); opacity: 0; }
+    }
+
+    .notes-container {
+  max-width: 500px;
+  background: #ffffff;
+  padding: 25px;
+  margin: 60px auto;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  text-align: left;
+  font-family: 'Cursive', sans-serif;
+  animation: fadeInNotes 1.5s ease forwards;
+  opacity: 0;
+}
+
+.notes-container h2 {
+  text-align: center;
+  color: #d6336c;
+  margin-bottom: 15px;
+}
+
+.notes-container ul {
+  list-style: none;
+  padding: 0;
+}
+
+.notes-container li {
+  background: #ffe6ee;
+  padding: 10px 15px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  font-size: 18px;
+  color: #b91c50;
+  transition: transform 0.2s;
+}
+
+.notes-container li:hover {
+  transform: scale(1.05);
+}
+
+@keyframes fadeInNotes {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.note-box {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 400px;
+  margin: 20px auto;
+  font-family: 'Cursive';
+  color: #d6336c;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  font-size: 20px;
+}
+button {
+  display: block;
+  margin: 10px auto 40px;
+  background: #d6336c;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+}
+button:hover {
+  background: #b91c50;
+}
+.countdown-container {
+  background: #ffffffb0;
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  color: #d6336c;
+  font-family: 'Cursive';
+}
+
+  </style>
+</head>
+<body>
+  <h1>Te Dua Qumee</h1>
+  <p>Te kam xemel 💕</p>
+
+
+  <div class="photo-container">
+    <img src="img1.png" alt="img1">
+    <img src="img2.png" alt="img2">
+    <img src="img3.png" alt="img3">
+    <img src="img4.png" alt="img4">
+    <img src="img5.png" alt="img5">
+  </div>
+
+
+  <button class="surprise-btn">Kliko për një surprizë ✨</button>
+
+
+  <div class="romantic-message">
+  <p>“Falemindelit qe ekziston ele qe te kam, tee duaa saa sthuhet drita e syve te 💞”</p>
+</div>
+
+<div class="notes-container">
+  <h2>💌 Shënime të vogla për ty</h2>
+  <ul>
+    <li>Ti je personi qe e du mas shumti ne gjithë botën 🫶</li>
+    <li>Kur jam me ty jam mas milti n bote ☀️</li>
+    <li>Tkom twittin ma t milin 💖</li>
+    <li>Ta du qdo detaj t vogel 🤗</li>
+    <li>E ki nusen ma t mir bote hihi 👀✨</li>
+  </ul>
+</div>
+
+<div id="loveNote" class="note-box"></div>
+<button onclick="newNote()">💖 Shfaq një shënim të ri</button>
+
+
+<div class="countdown-container">
+  <h2>⏳ Koha me ty 🫶</h2>
+  <p id="timeTogether"></p>
+</div>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.textContent = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 300);
+
+    document.querySelector('.surprise-btn').addEventListener('click', () => {
+  for (let i = 0; i < 15; i++) {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.textContent = '💘';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (2 + Math.random() * 3) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }
+});
+
+const notes = [
+  "Ti je arsyeja pse buzëqesh çdo ditë 💫",
+  "Kur të shoh, çdo gjë tjetër zhduket 🌸",
+  "Të dua më shumë se fjalët mund ta tregojnë 💗",
+  "Me ty ndihem në shtëpi 🏡",
+  "Ti je gjëja më e bukur që më ka ndodhur 🫶"
+];
+
+function newNote() {
+  const random = Math.floor(Math.random() * notes.length);
+  document.getElementById("loveNote").textContent = notes[random];
+}
+
+newNote(); // që të shfaqet një shënim kur hapet faqja
+
+const startDate = new Date("2024-09-14T06:00:00");
+
+function updateTimer() {
+  const now = new Date();
+  const diff = now - startDate;
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+  document.getElementById("timeTogether").innerText = 
+    `${days} ditë, ${hours} orë dhe ${minutes} minuta bashkë 💞`;
+}
+
+setInterval(updateTimer, 1000);
+updateTimer();
+
+  </script>
+</body>
+<footer>
+  <p>💗 Kjo faqe është bërë me dashuri 💗</p>
+</footer>
+</html>
